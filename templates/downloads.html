@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفيديوهات - ROH Downloader</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: white;
+        }
+        .container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+        h1 { margin-bottom: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #121a2c;
+            border-radius: 16px;
+            padding: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .card a {
+            color: #7bb8ff;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .small {
+            color: #a7b5cf;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>الفيديوهات المحملة</h1>
+        <div class="grid">
+            {% for file in files %}
+            <div class="card">
+                <h3>{{ file.name }}</h3>
+                <div class="small">الحجم: {{ (file.size / (1024*1024)) | round(2) }} MB</div>
+                <div class="small">تاريخ التعديل: {{ file.modified }}</div>
+                <a href="{{ file.path }}">تحميل الملف</a>
+            </div>
+            {% else %}
+            <div class="card">
+                <p>لا توجد ملفات محملة بعد.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
